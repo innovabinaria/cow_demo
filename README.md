@@ -162,18 +162,3 @@ For more stable results:
 - use a “High performance” power plan.
 
 ---
-
-## Bench file details (current) + small improvement
-Your `benches/cow_vs_string.rs` is fine. One small thing: you import `BatchSize` but don’t use it:
-
-```rust
-use criterion::{black_box, criterion_group, criterion_main, BatchSize, Criterion};
-```
-
-You can remove `BatchSize` to silence the warning:
-
-```rust
-use criterion::{black_box, criterion_group, criterion_main, Criterion};
-```
-
----
